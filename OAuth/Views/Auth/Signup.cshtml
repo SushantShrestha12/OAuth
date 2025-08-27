@@ -1,0 +1,57 @@
+﻿<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh; background: #f8f9fa;">
+    <div class="card shadow-lg border-0 rounded-4" style="max-width: 450px; width: 100%;">
+        <div class="card-body p-4">
+
+            <!-- Logo / Title -->
+            <div class="text-center mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/2910/2910768.png" alt="Logo" width="50" class="mb-2">
+                <h4 class="fw-bold">Create Account</h4>
+                <p class="text-muted small">Sign up to get started</p>
+            </div>
+
+            <!-- Continue with Google -->
+            <div class="d-grid mb-3">
+                <a href="/auth/google" class="btn btn-outline-dark rounded-pill d-flex align-items-center justify-content-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google" width="20" class="me-2">
+                    Continue with Google
+                </a>
+            </div>
+
+            <div class="text-center mb-3 text-muted small">or sign up with your email</div>
+
+            <!-- Signup Form -->
+            <form action="/" method="post" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control rounded-pill" id="username" name="username" placeholder="Enter your username" required>
+                    <div class="invalid-feedback">Username is required.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" class="form-control rounded-pill" id="email" name="email" placeholder="Enter your email" required autocomplete="email">
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control rounded-pill" id="password" name="password" placeholder="Enter your password" required autocomplete="new-password">
+                    <div class="invalid-feedback">Password is required.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control rounded-pill" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required autocomplete="new-password">
+                    <div class="invalid-feedback">Please confirm your password.</div>
+                </div>
+
+                <button class="btn btn-primary w-100 rounded-pill" type="submit">Sign Up</button>
+            </form>
+
+            <!-- Footer -->
+            <div class="text-center mt-4">
+                <p class="small mb-0">Already have an account? <a asp-controller="Auth" asp-action="Login" class="text-primary text-decoration-none">Login</a></p>
+            </div>
+        </div>
+    </div>
+</div>
