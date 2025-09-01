@@ -1,0 +1,72 @@
+﻿@using OAuth.Models.Dashboard
+@using System.Globalization
+@model UserModel;
+
+<nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom shadow-sm mb-3" id="navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-primary" asp-controller="Home" asp-action="Index">OAuth</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+            <!-- Left nav -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 rounded-pill" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </li>
+            </ul>
+
+            <!-- Right nav -->
+            <ul class="navbar-nav">
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            @if (!string.IsNullOrEmpty(Model?.ProfilePicture))
+                            {
+                                <img src="@Model.ProfilePicture" alt="Profile" class="rounded-circle me-2"
+                                     style="width:32px; height:32px; object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <!-- Default avatar with first letter -->
+                                <span class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                                      style="width:32px; height:32px; font-weight:bold; text-transform:uppercase;">
+                                    @Model?.Name?.Substring(0,1).ToUpper(CultureInfo.InvariantCulture)
+                                </span>
+                            }
+                            <span>@Model?.Name</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userDropdown">
+                            <li>
+                                <span class="dropdown-item-text text-muted">@Model?.Email</span>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="dropdown-item text-danger">Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item me-2">
+                        <a asp-controller="Auth" asp-action="Login" class="btn btn-outline-primary rounded-pill px-3">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-controller="Auth" asp-action="Signup" class="btn btn-primary rounded-pill px-3">Sign Up</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

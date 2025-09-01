@@ -1,2 +1,5 @@
 .gitattributes
 /.vs
+OAuth/bin/Debug/net8.0/appsettings.json
+/OAuth/bin/Debug
+/OAuth/obj/Debug
